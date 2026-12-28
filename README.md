@@ -61,6 +61,16 @@ This writes `dist/`: the page, one script and the data, about 400 MB in some 4,3
 
 `.github/workflows/pages.yml` puts the same folder on GitHub Pages. It runs only when someone starts it by hand.
 
+### Make a Mac app
+
+```sh
+npm run mac
+```
+
+This writes `release/Open DC-darwin-<chip>/Open DC.app`, about 670 MB, for the chip of the computer you run it on. Drag it to Applications. All the data is inside, so it works offline. It needs macOS 13 or newer to run and Node.js 22.12 or newer to build. To choose the chip: `node tools/mac.mjs arm64` (Apple) or `x64` (Intel). It also builds on Linux if [`rcodesign`](https://crates.io/crates/apple-codesign) is installed.
+
+The app is [Electron](https://www.electronjs.org) around the static copy, so it runs at about the speed of Chrome. Photos go to Downloads. "Copy a link to this spot" gives a link to the public web copy, and File > Go to Copied Link opens such a link in the app. It is not signed by a registered Apple developer, so macOS warns before opening a copy that was downloaded.
+
 ## What is real and what is not
 
 **From public data**

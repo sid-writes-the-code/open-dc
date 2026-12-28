@@ -10,6 +10,7 @@
     "start": "node tools/serve.mjs 8080",
     "dev": "node tools/serve.mjs 8080",
     "build": "node tools/build.mjs dist",
+    "mac": "node tools/mac.mjs",
     "bake": "node tools/bake.mjs all",
     "shotd": "node tools/shotd.mjs"
   },
@@ -21,5 +22,8 @@
     "puppeteer-core": "^26.3.0",
     "three": "^0.180.0",
     "three-mesh-bvh": "^0.10.1"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1"
   }
 }
